@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MiniDBMS — Interactive SQL &amp; B-Tree Playground</title>
+    <meta
+      name="description"
+      content="Interactive web playground mirroring MiniDBMS (C++17) with Lexer, Parser, B-Tree primary key indexing, Hash unique indexes, EXPLAIN planner, and persistent storage."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo">DB</span>
+          <div>
+            <h1>MiniDBMS Playground</h1>
+            <p class="sub">
+              Browser sandbox mirroring the native C++17 engine in <code>src/*.cpp</code> &bull;
+              B-Tree + Hash Indexes &bull; Persists via <code>localStorage</code>
+            </p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="demo-btn" class="btn-secondary">Load College Demo</button>
+          <button id="clear-btn" class="btn-ghost">Clear Terminal</button>
+          <a
+            href="https://github.com/anuragsingz/MiniDBMS"
+            target="_blank"
+            rel="noreferrer"
+            class="btn-primary"
+          >
+            GitHub C++ Source
+          </a>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <!-- Left Sidebar: Catalog & Index Inspector -->
+        <aside class="sidebar">
+          <section class="card">
+            <h2>Catalog</h2>
+            <p class="meta">Active DB: <code id="active-db">none</code></p>
+            <div id="catalog-tree" class="tree">
+              <p class="empty">No databases yet. Run <code>CREATE DATABASE</code> or click <strong>Load College Demo</strong>.</p>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Quick Commands</h2>
+            <div class="quick-list">
+              <button class="chip" data-sql="SHOW DATABASES;">SHOW DATABASES;</button>
+              <button class="chip" data-sql="SHOW TABLES;">SHOW TABLES;</button>
+              <button class="chip" data-sql="SHOW INDEXES;">SHOW INDEXES;</button>
+              <button class="chip" data-sql="DESCRIBE TABLE students;">DESCRIBE students;</button>
+              <button class="chip" data-sql="SELECT * FROM students;">SELECT * FROM students;</button>
+              <button class="chip" data-sql="SELECT name, age, cgpa FROM students WHERE age > 20 ORDER BY cgpa DESC;">WHERE + ORDER BY</button>
+              <button class="chip" data-sql="EXPLAIN SELECT * FROM students WHERE id = 1;">EXPLAIN (B-Tree Seek)</button>
+              <button class="chip" data-sql="EXPLAIN SELECT * FROM students WHERE email = 'anurag@ex.com';">EXPLAIN (Hash Lookup)</button>
+              <button class="chip" data-sql="EXPLAIN SELECT * FROM students WHERE age > 20;">EXPLAIN (Full Scan)</button>
+              <button class="chip" data-sql="HELP;">HELP;</button>
+            </div>
+          </section>
+
+          <section class="card note-card">
+            <h2>About This Sandbox</h2>
+            <p>
+              The full C++17 DBMS (<code>Lexer</code>, <code>Parser</code>, <code>BTreeIndex</code>,
+              <code>HashIndex</code>, <code>StorageEngine</code>, and 70-assertion test suite) lives in
+              <code>src/</code> &amp; <code>include/</code> on GitHub and compiles with CMake or MinGW GCC.
+              This browser playground runs the exact same query semantics locally for instant demos.
+            </p>
+          </section>
+        </aside>
+
+        <!-- Right: Interactive SQL Terminal -->
+        <main class="terminal-card">
+          <div id="output" class="output" aria-live="polite"></div>
+
+          <form id="sql-form" class="composer">
+            <span id="prompt" class="prompt">MiniDBMS&gt;</span>
+            <textarea
+              id="sql-input"
+              rows="2"
+              placeholder="Enter SQL ending with ';' (Shift+Enter for newline, Enter to run)…"
+              spellcheck="false"
+            ></textarea>
+            <button type="submit" class="btn-run">Run</button>
+          </form>
+        </main>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+# Build artifacts
+build/
+bin/
+*.exe
+*.o
+*.a
+*.out
+CMakeFiles/
+CMakeCache.txt
+
+# Runtime database files
+data/*
+!data/.gitkeep
+test_minidbms_data/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
